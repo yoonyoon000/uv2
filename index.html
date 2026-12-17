@@ -7,145 +7,171 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="얼굴 궁합">
-<meta name="theme-color" content="#efe7d4">
+<meta name="theme-color" content="#f5edd8">
 <meta name="description" content="안 보이는 펜으로 서로의 얼굴을 그려 보는 궁합">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@300;400&family=Song+Myung&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* VOICE  옛 마술책 한 페이지. 조용하고, 조금 낯설다.
-   IDEA   안 보이는 펜으로 그린 얼굴을, 빛을 비춰 찾아낸 뒤 주인의 자화상과 겹쳐 본다.
-   PICTURE 종이 카드 한 장. 그릴 때는 비어 있고, 비추면 남색 어둠 속에서 청록 선이 떠오른다.
-   COLOUR 종이 #efe7d4, 먹 #1b1813 / 밤 카드 #070522, 자홍 #d650d6, 푸른빛 #2c24d6, 청록 #34e2d0(그린 사람), 노랑 #ffe23c(주인).
-   TYPE   Song Myung(제목·지시) + IBM Plex Sans KR(작은 글씨).
-   LAYOUT 휴대폰 한 손 기준 한 단. 테두리 친 책 한 장 안에 제목 띠, 카드, 지시문, 버튼. */
-:root{--paper:#efe7d4;--ink:#1b1813;--soft:rgba(27,24,19,.6);--night:#070522;--cyan:#34e2d0;--yel:#ffe23c}
+/* VOICE  친근하게 비튼 신비주의. 장난스럽지만 정돈되어 있다.
+   IDEA   리소 인쇄로 찍은 작은 점술 팸플릿: 크림 종이, 남색 잉크, 살짝 어긋난 마젠타 판.
+   PICTURE 그리는 카드 한 장. 비추면 남색 밤 속에서 청록(그린 사람)과 노랑(주인)이 떠오른다.
+   COLOUR 크림 #f5edd8, 남색 #1b1f5c, 마젠타 #e8126d, 마리골드 #f2a20c / 밤 #070522, 청록 #34e2d0, 노랑 #ffe23c
+   TYPE   Gowun Batang 700(제목·숫자) + IBM Plex Sans KR(본문)
+   LAYOUT 휴대폰 한 손 기준 한 단, 최대 560px. 카드형 칸, 순위는 시상대 + 막대 줄. */
+:root{--paper:#f5edd8;--ink:#1b1f5c;--soft:rgba(27,31,92,.64);--line:rgba(27,31,92,.16);--mag:#e8126d;--mari:#f2a20c;--night:#070522;--cyan:#34e2d0;--yel:#ffe23c}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--paper);color:var(--ink);color-scheme:light}
-body{font:400 17px/1.6 "Song Myung","IBM Plex Sans KR",serif;min-height:100svh;word-break:keep-all;
-  background-image:radial-gradient(rgba(70,50,20,.06) 1px,transparent 1.2px),radial-gradient(rgba(90,60,20,0),rgba(90,60,20,.1));background-size:5px 5px,100% 100%}
-.book{max-width:600px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
-.page{border:3px solid var(--ink);padding:6px}
-.page>.in{border:1px solid var(--ink);padding:18px clamp(14px,4vw,26px) 22px}
-.band{display:flex;align-items:center;gap:10px;margin:0 0 18px}
-.band::before,.band::after{content:"";flex:1;height:7px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
-.band h1{margin:0;font-weight:400;font-size:clamp(24px,6.5vw,32px);letter-spacing:.32em;padding:4px 6px 4px 14px;border:1.5px solid var(--ink);outline:1px solid var(--ink);outline-offset:3px;white-space:nowrap}
-h2{font-weight:400;font-size:clamp(24px,6vw,30px);line-height:1.2;margin:0 0 6px;text-wrap:balance}
+body{font:400 16px/1.65 "IBM Plex Sans KR",system-ui,sans-serif;min-height:100svh;word-break:keep-all;
+  background-image:radial-gradient(rgba(232,18,109,.07) .8px,transparent 1.1px),radial-gradient(rgba(27,31,92,.05) .8px,transparent 1.1px);background-size:6px 6px,9px 9px;background-position:0 0,3px 4px}
+.wrap{max-width:560px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.serif,h1,h2,h3,.num,.btn{font-family:"Gowun Batang","Song Myung",serif}
+header.top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:2px 0 18px}
+header.top h1{margin:0;font-weight:700;font-size:clamp(30px,8.6vw,40px);line-height:1;letter-spacing:-.01em;text-shadow:2.5px 2px 0 rgba(232,18,109,.5)}
+header.top a{color:var(--ink);text-decoration:none}
+header.top .tag{font-size:13px;color:var(--soft);white-space:nowrap}
+h2{font-weight:700;font-size:clamp(25px,6.8vw,32px);line-height:1.2;margin:0 0 8px;text-wrap:balance}
+h3{font-weight:700;font-size:19px;margin:0}
 p{margin:0 0 12px}
-.small{font:300 13px/1.55 "IBM Plex Sans KR",sans-serif;color:var(--soft)}
-.plate{display:inline-block;background:var(--ink);color:var(--paper);padding:1px 9px;font-size:15px}
-.rule{border:0;border-top:1px solid var(--ink);margin:18px 0}
-.btn{font:inherit;font-size:19px;color:var(--ink);background:rgba(239,231,212,.9);border:1px solid var(--ink);padding:9px 18px;min-height:48px;cursor:pointer;touch-action:manipulation}
-.btn:active{background:var(--ink);color:var(--paper)}
-.btn:disabled{opacity:.35}
-.btn.main{background:var(--ink);color:var(--paper)}
-.btn.main:active{background:#3a342b}
-.btn:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.lead{color:var(--soft)}
+.small{font-size:13px;color:var(--soft)}
+.panel{background:rgba(255,253,246,.55);border:1.5px solid var(--ink);border-radius:16px;padding:16px;margin:0 0 14px}
+.sechead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 10px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--ink);border-radius:999px;padding:2px 10px;font-size:13px;background:var(--paper);white-space:nowrap}
+.chip.mag{background:var(--mag);border-color:var(--mag);color:#fff}
+.btn{font-size:18px;font-weight:700;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:12px;padding:10px 18px;min-height:50px;cursor:pointer;touch-action:manipulation;box-shadow:3px 3px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn:disabled{opacity:.4}
+.btn.main{background:var(--mag);color:#fff}
+.btn.wide{width:100%}
+.btn:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--mari);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .row.center{justify-content:center}
-label{display:block;margin:8px 0 6px;font-size:19px}
-input[type=text]{width:100%;font:400 20px "Song Myung",serif;color:var(--ink);background:transparent;border:0;border-bottom:1.5px solid var(--ink);padding:8px 2px;border-radius:0}
+label{display:block;margin:10px 0 6px;font-weight:700;font-family:"Gowun Batang",serif;font-size:19px}
+input[type=text]{width:100%;font:700 22px "Gowun Batang",serif;color:var(--ink);background:rgba(255,253,246,.7);border:2px solid var(--ink);border-radius:12px;padding:10px 14px}
 .num{font-variant-numeric:tabular-nums}
 [hidden]{display:none!important}
 /* 첫 화면 */
-.hero{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:2px solid var(--ink);margin:4px 0 16px}
-.hero figure{margin:0;padding:10px 8px 6px;border-right:2px solid var(--ink);position:relative}
-.hero figure:last-child{border-right:0}
-.hero svg{display:block;width:100%;height:auto}
-.hero figcaption{position:absolute;left:8px;bottom:4px;font-size:14px}
-.list{list-style:none;padding:0;margin:0}
-.list li{display:flex;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px dashed rgba(27,24,19,.35)}
-.list li:last-child{border-bottom:0}
-.list a{color:var(--ink);text-decoration:none;flex:1}
-.list .sc{font-size:20px}
-.list .me{font:300 12px "IBM Plex Sans KR",sans-serif;border:1px solid var(--ink);padding:0 6px}
-.rk{width:1.6em;height:1.6em;border:1.3px solid var(--ink);border-radius:50%;display:inline-grid;place-items:center;font-size:14px;flex:none}
-.rk.top{background:var(--ink);color:var(--paper)}
-/* 카드 */
-.cardwrap{position:relative;margin:6px auto 12px;width:100%}
-#card{display:block;width:100%;aspect-ratio:3/4;touch-action:none;border:2px solid var(--ink);image-rendering:pixelated;background:var(--paper);cursor:crosshair}
-.prompt{text-align:center;font-size:clamp(20px,5.4vw,24px);margin:4px 0 2px}
-.sub{text-align:center;font:300 13px "IBM Plex Sans KR",sans-serif;color:var(--soft);margin:0 0 12px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 16px}
+.steps figure{margin:0;border:1.5px solid var(--ink);border-radius:14px;background:rgba(255,253,246,.55);padding:8px 8px 10px;text-align:center}
+.steps svg{display:block;width:100%;height:auto;max-height:86px}
+.steps figcaption{font-size:12.5px;line-height:1.35;margin-top:4px}
+.steps b{display:block;font:700 15px "Gowun Batang",serif;color:var(--mag)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips a{color:var(--ink);text-decoration:none;border:1.5px solid var(--ink);border-radius:999px;padding:6px 14px;background:var(--paper);font-family:"Gowun Batang",serif;font-weight:700}
+.chips a:active{background:var(--ink);color:var(--paper)}
+/* 누군가의 페이지 */
+.owner{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;margin:0 0 6px}
+.owner h2{margin:0}
+.owner h2 small{display:block;font-size:15px;font-weight:400;color:var(--soft);font-family:"IBM Plex Sans KR",sans-serif;margin-top:4px}
+.selfbox{width:92px;text-align:center}
+.selfbox canvas{display:block;width:92px;border-radius:12px;border:1.5px solid var(--ink);image-rendering:pixelated}
+.selfbox span{font-size:11px;color:var(--soft)}
+.share{word-break:break-all;font-size:13px;background:rgba(242,162,12,.14);border:1.5px dashed var(--mari);border-radius:12px;padding:10px 12px;margin:12px 0 0}
+/* 순위 */
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end;margin:4px 0 12px}
+.pod{border:1.5px solid var(--ink);border-radius:14px;background:var(--paper);padding:10px 6px 10px;text-align:center;position:relative}
+.pod.p1{background:#fbe3b3;padding-top:14px;box-shadow:3px 3px 0 var(--ink)}
+.pod.empty{opacity:.45;border-style:dashed}
+.pod .medal{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;margin:0 auto 6px;font:700 16px "Gowun Batang",serif;border:1.5px solid var(--ink);background:var(--paper)}
+.pod.p1 .medal{background:var(--mag);border-color:var(--mag);color:#fff;width:36px;height:36px;font-size:19px}
+.pod canvas,.pod .q{display:block;width:72%;margin:0 auto 6px;aspect-ratio:3/4;border-radius:10px;border:1px solid var(--ink);image-rendering:pixelated}
+.pod.p1 canvas,.pod.p1 .q{width:84%}
+.pod .q{display:grid;place-items:center;background:var(--night);color:rgba(236,247,255,.5);font:700 22px "Gowun Batang",serif}
+.pod .nm{font:700 15px "Gowun Batang",serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pod .pc{font:700 22px "Gowun Batang",serif;line-height:1.1}
+.pod.p1 .pc{font-size:28px;color:var(--mag)}
+.pod.me::after{content:"나";position:absolute;top:-9px;right:-6px;background:var(--mag);color:#fff;border-radius:999px;font-size:11px;padding:1px 7px}
+.rlist{list-style:none;padding:0;margin:0}
+.rlist li{display:grid;grid-template-columns:2.2em minmax(0,1fr) 3.4em;gap:10px;align-items:center;padding:9px 6px;border-top:1px solid var(--line)}
+.rlist li.me{background:rgba(232,18,109,.07);border-radius:10px;border-top-color:transparent}
+.rlist .pos{font:700 17px "Gowun Batang",serif;text-align:center;color:var(--soft)}
+.rlist .who{display:flex;flex-direction:column;gap:5px}
+.rlist .who b{font:700 16px "Gowun Batang",serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar{height:7px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ink);border-radius:99px}
+.rlist li.me .bar i{background:var(--mag)}
+.rlist .pc{font:700 18px "Gowun Batang",serif;text-align:right}
+.empty-note{text-align:center;color:var(--soft);padding:10px 0 4px}
+.foot{text-align:center;margin-top:16px}
+.foot a{color:var(--soft)}
+/* 그리기 카드 */
+.cardwrap{position:relative;margin:6px auto 14px;width:100%}
+#card{display:block;width:100%;aspect-ratio:3/4;touch-action:none;border:2px solid var(--ink);border-radius:18px;image-rendering:pixelated;background:var(--paper);cursor:crosshair;box-shadow:4px 4px 0 var(--ink)}
+.prompt{text-align:center;font:700 clamp(21px,5.8vw,26px) "Gowun Batang",serif;margin:2px 0 2px}
+.sub{text-align:center;font-size:13px;color:var(--soft);margin:0 0 12px}
 /* 결과 */
-.score{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:4px 0 10px}
-.score b{font-weight:400;font-size:clamp(56px,17vw,84px);line-height:.9}
-.score .rank{text-align:right}
+.score{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:2px 0 12px}
+.score b{font:700 clamp(58px,18vw,86px)/.9 "Gowun Batang",serif;color:var(--mag)}
+.score .rank{font:700 19px "Gowun Batang",serif;text-align:right}
 .rows{list-style:none;padding:0;margin:0 0 12px}
-.rows li{display:flex;gap:12px;align-items:baseline;padding:5px 0;border-bottom:1px solid rgba(27,24,19,.18);opacity:0;transform:translateY(4px);transition:opacity .35s,transform .35s}
+.rows li{display:grid;grid-template-columns:6.2em minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line);opacity:0;transform:translateY(4px);transition:opacity .35s,transform .35s}
 .rows li.on{opacity:1;transform:none}
-.rows b{font-weight:400;min-width:5.4em;color:var(--soft)}
-.meter{flex:1;height:7px;border:1px solid var(--ink);position:relative;align-self:center}
-.meter i{position:absolute;inset:0 auto 0 0;background:var(--ink)}
-.reading p{opacity:0;transition:opacity .5s}
+.rows b{font-weight:400;color:var(--soft);font-size:14px}
+.rows .v{font:700 15px "Gowun Batang",serif;white-space:nowrap}
+.reading p{opacity:0;transition:opacity .5s;font-size:17px}
 .reading p.on{opacity:1}
-.key{display:flex;gap:14px;justify-content:center;font:300 13px "IBM Plex Sans KR",sans-serif;margin:-4px 0 10px}
-.key span::before{content:"";display:inline-block;width:14px;height:4px;margin-right:6px;vertical-align:middle}
-.key .a::before{background:var(--cyan)}.key .b::before{background:#e0c000}
-.share{word-break:break-all;font:300 13px "IBM Plex Sans KR",sans-serif;background:rgba(27,24,19,.06);padding:8px 10px;margin:8px 0}
-.foot{text-align:center;margin-top:14px}
-@media (min-width:900px){.book{max-width:680px}}
-@media (prefers-reduced-motion:reduce){.rows li,.reading p{transition:none}}
+.key{display:flex;gap:14px;justify-content:center;font-size:13px;margin:-4px 0 12px;flex-wrap:wrap}
+.key span::before{content:"";display:inline-block;width:14px;height:5px;border-radius:9px;margin-right:6px;vertical-align:middle}
+.key .a::before{background:var(--cyan)}.key .b::before{background:#e5c400}
+@media (prefers-reduced-motion:reduce){.rows li,.reading p,.btn{transition:none}}
 </style>
 </head>
 <body>
-<div class="book">
- <div class="page"><div class="in">
-  <div class="band"><h1>얼굴궁합</h1></div>
+<div class="wrap">
+ <header class="top"><h1><a href="./">얼굴 궁합</a></h1><span class="tag">안 보이는 펜으로 그리는 궁합</span></header>
 
-  <!-- 첫 화면 -->
-  <section id="vHome" hidden>
-   <div class="hero" aria-hidden="true">
-    <figure><svg viewBox="0 0 100 100" fill="none" stroke="#1b1813" stroke-width="1.6" stroke-linecap="round"><ellipse cx="50" cy="52" rx="24" ry="31"/><path d="M38 46q4-3 8 0M54 46q4-3 8 0M50 50q3 10-3 13M40 70q10 6 20 0"/><path d="M70 20l-14 30" stroke-dasharray="2 4"/><path d="M73 12l-6 13 4 2 6-13z"/></svg><figcaption>1</figcaption></figure>
-    <figure><svg viewBox="0 0 100 100" fill="none" stroke="#1b1813" stroke-width="1.6" stroke-linecap="round"><circle cx="50" cy="52" r="28" stroke-dasharray="1 5"/><circle cx="50" cy="52" r="18" stroke-dasharray="1 3"/><path d="M28 22l10 10M72 22l-10 10M50 14v12"/></svg><figcaption>2</figcaption></figure>
-    <figure><svg viewBox="0 0 100 100" fill="none" stroke="#1b1813" stroke-width="1.6" stroke-linecap="round"><ellipse cx="45" cy="52" rx="22" ry="29"/><ellipse cx="56" cy="50" rx="23" ry="28" stroke-dasharray="3 3"/><path d="M28 88h44M33 84v8M67 84v8"/></svg><figcaption>3</figcaption></figure>
-   </div>
-   <h2>안 보이는 펜으로 서로의 얼굴을 그리시오</h2>
-   <p>먼저 자기 얼굴을 그려 페이지를 만들고, 링크를 친구에게 보내세요. 친구들이 당신의 얼굴을 그리면, 당신이 그린 자화상과 가장 닮게 그린 사람이 가장 잘 맞는 사람이에요.</p>
-   <div class="row"><button class="btn main" id="goMake" type="button">내 얼굴 페이지 만들기</button></div>
-   <div id="myPagesWrap" hidden><hr class="rule"><span class="plate">내 페이지</span><ul class="list" id="myPages"></ul></div>
-   <hr class="rule">
-   <span class="plate">최근 만들어진 페이지</span>
-   <ul class="list" id="recent"><li class="small">불러오는 중이에요…</li></ul>
-  </section>
+ <!-- 첫 화면 -->
+ <section id="vHome" hidden>
+  <div class="steps" aria-hidden="true">
+   <figure><svg viewBox="0 0 100 100" fill="none" stroke-width="2.2" stroke-linecap="round"><g stroke="rgba(232,18,109,.55)" transform="translate(2.5 2)"><ellipse cx="50" cy="52" rx="24" ry="31"/></g><g stroke="#1b1f5c"><ellipse cx="50" cy="52" rx="24" ry="31"/><path d="M38 46q4-3 8 0M54 46q4-3 8 0M50 50q3 10-3 13M40 70q10 6 20 0"/><path d="M73 12l-6 13 4 2 6-13z"/></g></svg><figcaption><b>1</b>내 얼굴을 안 보고 그리기</figcaption></figure>
+   <figure><svg viewBox="0 0 100 100" fill="none" stroke-width="2.2" stroke-linecap="round"><g stroke="rgba(232,18,109,.55)" transform="translate(2.5 2)"><rect x="30" y="18" width="40" height="66" rx="8"/></g><g stroke="#1b1f5c"><rect x="30" y="18" width="40" height="66" rx="8"/><path d="M44 76h12M42 46l14-8M42 46l14 8"/><circle cx="58" cy="37" r="3"/><circle cx="58" cy="55" r="3"/><circle cx="40" cy="46" r="3"/></g></svg><figcaption><b>2</b>친구들에게 링크 보내기</figcaption></figure>
+   <figure><svg viewBox="0 0 100 100" fill="none" stroke-width="2.2" stroke-linecap="round"><g stroke="rgba(232,18,109,.55)" transform="translate(2.5 2)"><path d="M18 82V56h20v26M40 82V40h20v42M62 82V64h20v18"/></g><g stroke="#1b1f5c"><path d="M18 82V56h20v26M40 82V40h20v42M62 82V64h20v18M12 82h76"/><path d="M50 18l3 7 7 .6-5.4 4.6 1.7 7-6.3-3.8-6.3 3.8 1.7-7L40 25.6l7-.6z"/></g></svg><figcaption><b>3</b>누가 제일 닮게 그렸나</figcaption></figure>
+  </div>
+  <h2>당신을 가장 당신처럼 그리는 사람은 누구일까요</h2>
+  <p class="lead">자기 얼굴을 보이지 않는 펜으로 그려 페이지를 만들고, 링크를 보내세요. 친구들도 안 보이는 펜으로 당신을 그려요. 당신의 자화상과 가장 닮게 그린 사람이 가장 잘 맞는 사람이에요.</p>
+  <button class="btn main wide" id="goMake" type="button">내 얼굴 페이지 만들기</button>
+  <div class="panel" id="myPagesWrap" hidden style="margin-top:16px"><div class="sechead"><h3>내 페이지</h3></div><div class="chips" id="myPages"></div></div>
+  <div class="panel" style="margin-top:16px"><div class="sechead"><h3>최근 만들어진 페이지</h3></div><div class="chips" id="recent"><span class="small">불러오는 중이에요…</span></div></div>
+ </section>
 
-  <!-- 이름 적기 (만들기 / 그려 주기 공통) -->
-  <section id="vName" hidden>
-   <h2 id="nameTitle"></h2>
-   <p id="nameLead" class="small"></p>
-   <form id="nameForm" autocomplete="off">
-    <label for="nameIn" id="nameLabel"></label>
-    <input type="text" id="nameIn" maxlength="12" enterkeyhint="go" required>
-    <p class="small" id="nameMsg" role="status"></p>
-    <div class="row"><button class="btn main" type="submit">그리러 가기</button><button class="btn" type="button" id="nameBack">돌아가기</button></div>
-   </form>
-  </section>
+ <!-- 이름 적기 (만들기 / 그려 주기 공통) -->
+ <section id="vName" hidden>
+  <h2 id="nameTitle"></h2>
+  <p id="nameLead" class="lead"></p>
+  <form id="nameForm" autocomplete="off" class="panel">
+   <label for="nameIn" id="nameLabel"></label>
+   <input type="text" id="nameIn" maxlength="12" enterkeyhint="go" required>
+   <p class="small" id="nameMsg" role="status" style="margin:8px 0 12px"></p>
+   <div class="row"><button class="btn main" type="submit">그리러 가기</button><button class="btn" type="button" id="nameBack">돌아가기</button></div>
+  </form>
+ </section>
 
-  <!-- 누군가의 페이지 -->
-  <section id="vPage" hidden>
-   <h2 id="pgTitle"></h2>
-   <p id="pgLead" class="small"></p>
-   <div class="row" id="pgActions"><button class="btn main" id="goDrawOwner" type="button"></button><button class="btn" id="shareBtn" type="button" hidden>링크 보내기</button></div>
-   <div class="share" id="shareBox" hidden></div>
-   <div id="pgSelfWrap" hidden><hr class="rule"><span class="plate" id="pgSelfLabel">주인의 자화상</span><canvas id="pgSelf" style="display:block;width:46%;margin:10px 0;border:2px solid #1b1813;image-rendering:pixelated"></canvas></div>
-   <hr class="rule">
-   <span class="plate">궁합 순위</span>
-   <ul class="list" id="ranking"><li class="small">불러오는 중이에요…</li></ul>
-   <div class="foot"><a href="./" class="small" id="homeLink">첫 화면으로</a></div>
-  </section>
+ <!-- 누군가의 페이지 -->
+ <section id="vPage" hidden>
+  <div class="owner"><h2 id="pgTitle"></h2><div class="selfbox" id="pgSelfWrap" hidden><canvas id="pgSelf"></canvas><span id="pgSelfLabel">자화상</span></div></div>
+  <p id="pgLead" class="lead"></p>
+  <div class="row" id="pgActions"><button class="btn main" id="goDrawOwner" type="button"></button><button class="btn" id="shareBtn" type="button" hidden>링크 보내기</button></div>
+  <div class="share" id="shareBox" hidden></div>
+  <div class="panel" style="margin-top:18px">
+   <div class="sechead"><h3>궁합 순위</h3><span class="chip" id="rankCount" hidden></span></div>
+   <div id="ranking"><p class="empty-note">불러오는 중이에요…</p></div>
+  </div>
+  <div class="foot"><a href="./" class="small" id="homeLink">첫 화면으로</a></div>
+ </section>
 
-  <!-- 그리기 · 비추기 · 결과 -->
-  <section id="vDraw" hidden>
-   <p class="prompt" id="dPrompt"></p>
-   <p class="sub" id="dSub"></p>
-   <div class="cardwrap"><canvas id="card" aria-label="그리는 종이"></canvas></div>
-   <div class="key" id="dKey" hidden><span class="a" id="keyA"></span><span class="b" id="keyB"></span></div>
-   <div id="result" hidden>
-    <div class="score"><div><span class="small">궁합</span><br><b class="num" id="rScore">0%</b></div><div class="rank" id="rRank"></div></div>
-    <ul class="rows" id="rRows"></ul>
-    <div class="reading" id="rText"></div>
-   </div>
-   <div class="row center" id="dBtns"></div>
-  </section>
- </div></div>
+ <!-- 그리기 · 비추기 · 결과 -->
+ <section id="vDraw" hidden>
+  <p class="prompt" id="dPrompt"></p>
+  <p class="sub" id="dSub"></p>
+  <div class="cardwrap"><canvas id="card" aria-label="그리는 종이"></canvas></div>
+  <div class="key" id="dKey" hidden><span class="a" id="keyA"></span><span class="b" id="keyB"></span></div>
+  <div id="result" class="panel" hidden>
+   <div class="score"><div><span class="small">궁합</span><br><b class="num" id="rScore">0%</b></div><div class="rank" id="rRank"></div></div>
+   <ul class="rows" id="rRows"></ul>
+   <div class="reading" id="rText"></div>
+  </div>
+  <div class="row center" id="dBtns"></div>
+ </section>
 </div>
 <script type="module">
 /* ---------- Firebase ---------- */
@@ -300,7 +326,7 @@ function sizeCard() {
   for (let i = 0; i < n * 2; i++) { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; noise[i] = s & 255; }
   dImg = L.dith.x.createImageData(FW, FH); for (let i = 3; i < dImg.data.length; i += 4) dImg.data[i] = 255;
   const g = L.grain.x; let q = 7; const rnd = () => (q = q * 16807 % 2147483647) / 2147483647;
-  g.fillStyle = '#efe7d4'; g.fillRect(0, 0, CW, CH);
+  g.fillStyle = '#f5edd8'; g.fillRect(0, 0, CW, CH);
   for (let i = 0; i < CW * CH / 30; i++) { g.fillStyle = `rgba(70,50,20,${rnd() * .08})`; g.fillRect(rnd() * CW, rnd() * CH, 1, 1); }
   g.strokeStyle = 'rgba(27,24,19,.16)'; g.lineWidth = 1; g.strokeRect(10.5, 10.5, CW - 21, CH - 21);
   rebuild();
@@ -405,14 +431,14 @@ function dither(now, mix) {
 }
 function overlay(now) { // 카드 위의 또렷한 글씨와 표시
   const el = now - S.t0;
-  cx.save(); cx.textAlign = 'center'; cx.font = `${Math.round(Math.max(15, CW / 22))}px "Song Myung", serif`;
+  cx.save(); cx.textAlign = 'center'; cx.font = `${Math.round(Math.max(15, CW / 22))}px "Gowun Batang", serif`;
   const say = (t, y, a = .85) => { cx.lineJoin = 'round'; cx.strokeStyle = '#000'; cx.lineWidth = 6; cx.globalAlpha = a; cx.strokeText(t, CW / 2, y); cx.fillStyle = '#ecf7ff'; cx.fillText(t, CW / 2, y); cx.globalAlpha = 1; };
   if (S.mode === 'explore' && !S.lamp) say(S.hint, CH * .5, .5 + .3 * Math.sin(now / 400));
   if (S.mode === 'result' && S.res && el > S.res.rowAt && el < S.res.rowEnd) { // 지금 읽는 구역에 띠
     const i = Math.floor((el - S.res.rowAt) / ROW_MS), b = S.res.box, y0 = b.y + b.h * i / 3;
     cx.fillStyle = 'rgba(236,247,255,.09)'; cx.fillRect(10, y0, CW - 20, b.h / 3);
     cx.strokeStyle = 'rgba(236,247,255,.6)'; cx.setLineDash([3, 5]); cx.strokeRect(10.5, y0 + .5, CW - 21, b.h / 3 - 1); cx.setLineDash([]);
-    cx.textAlign = 'left'; cx.font = `${Math.round(Math.max(13, CW / 26))}px "Song Myung", serif`; cx.lineWidth = 5; cx.strokeStyle = '#000'; cx.strokeText(REG[i], 18, y0 + 22); cx.fillStyle = '#ecf7ff'; cx.fillText(REG[i], 18, y0 + 22);
+    cx.textAlign = 'left'; cx.font = `${Math.round(Math.max(13, CW / 26))}px "Gowun Batang", serif`; cx.lineWidth = 5; cx.strokeStyle = '#000'; cx.strokeText(REG[i], 18, y0 + 22); cx.fillStyle = '#ecf7ff'; cx.fillText(REG[i], 18, y0 + 22);
   }
   cx.restore();
 }
@@ -530,12 +556,13 @@ function askName(kind, page) {
 }
 
 /* ---------- 작은 그림 (자화상 보기) ---------- */
-function thumb(cv2, strokes, cssW) {
+function thumb(cv2, strokes, cssW, tone) {
   const cssH = Math.round(cssW * 4 / 3), x = cv2.getContext('2d'); cv2.width = cssW; cv2.height = cssH;
+  const hi = tone === 'cyan' ? [214, 255, 250] : [255, 250, 204], mid = tone === 'cyan' ? [52, 226, 208] : [255, 222, 52], lw = Math.max(1.6, cssW / 110);
   x.fillStyle = '#000'; x.fillRect(0, 0, cssW, cssH); x.lineCap = x.lineJoin = 'round';
-  for (const s of strokes) { const P = s.map(q => [q[0] / 1000 * cssW, q[1] / 1000 * cssH]); if (!P.length) continue; const path = () => { x.beginPath(); x.moveTo(P[0][0], P[0][1]); for (const q of P) x.lineTo(q[0], q[1]); }; x.shadowColor = '#f00'; x.shadowBlur = 8; x.strokeStyle = 'rgba(255,0,0,.55)'; x.lineWidth = 6; path(); x.stroke(); x.shadowBlur = 0; x.strokeStyle = '#f00'; x.lineWidth = 2.2; path(); x.stroke(); }
+  for (const s of strokes) { const P = s.map(q => [q[0] / 1000 * cssW, q[1] / 1000 * cssH]); if (!P.length) continue; const path = () => { x.beginPath(); x.moveTo(P[0][0], P[0][1]); for (const q of P) x.lineTo(q[0], q[1]); }; x.shadowColor = '#f00'; x.shadowBlur = lw * 3.5; x.strokeStyle = 'rgba(255,0,0,.55)'; x.lineWidth = lw * 2.6; path(); x.stroke(); x.shadowBlur = 0; x.strokeStyle = '#f00'; x.lineWidth = lw; path(); x.stroke(); }
   const im = x.getImageData(0, 0, cssW, cssH), d = im.data;
-  for (let j = 0; j < d.length; j += 4) { const r = d[j]; if (r > Math.random() * 255) { if (r > 190) { d[j] = 255; d[j + 1] = 250; d[j + 2] = 204; } else { d[j] = 255; d[j + 1] = 222; d[j + 2] = 52; } } else if (Math.random() < .03) { d[j] = 44; d[j + 1] = 36; d[j + 2] = 214; } else { d[j] = 7; d[j + 1] = 5; d[j + 2] = 34; } }
+  for (let j = 0; j < d.length; j += 4) { const r = d[j]; let c; if (r > Math.random() * 255) c = r > 190 ? hi : mid; else if (Math.random() < .03) c = [44, 36, 214]; else c = [7, 5, 34]; d[j] = c[0]; d[j + 1] = c[1]; d[j + 2] = c[2]; }
   x.putImageData(im, 0, 0);
 }
 
@@ -562,28 +589,57 @@ async function openPage() {
     $('shareBox').hidden = false;
   };
   if (params.get('new')) { $('shareBox').textContent = '페이지가 만들어졌어요. "링크 보내기"를 눌러 친구들에게 보내세요.'; $('shareBox').hidden = false; }
-  if (mine || drawn) { $('pgSelfWrap').hidden = false; $('pgSelfLabel').textContent = `${page.name}님의 자화상`; thumb($('pgSelf'), page.strokes, 240); }
+  if (mine || drawn) { $('pgSelfWrap').hidden = false; $('pgSelfLabel').textContent = `${page.name}님의 자화상`; thumb($('pgSelf'), page.strokes, 184); }
   try {
     const list = await store.ranking(PID);
-    if (!list.length) { $('ranking').replaceChildren(li([span(mine ? '아직 아무도 그리지 않았어요. 링크를 보내 보세요.' : '아직 아무도 그리지 않았어요. 첫 번째로 그려 보세요.', 'small')])); return; }
-    $('ranking').replaceChildren(...list.map((d, i) => {
-      const rk = span(String(i + 1), 'rk' + (i < 3 ? ' top' : '')), nm = span(cleanName(d.nick)), sc = span(cleanScore(d.score) + '%', 'sc num');
-      nm.style.flex = '1'; const parts = [rk, nm]; if (drawn && drawn.id === d.id) parts.push(span('나', 'me')); parts.push(sc); return li(parts);
-    }));
-  } catch (e) { $('ranking').replaceChildren(li([span('순위를 불러오지 못했어요. ' + errMsg(e), 'small')])); }
+    renderRanking(list, { mine, drawn, name: page.name });
+  } catch (e) { $('ranking').replaceChildren(el('p', 'empty-note', '순위를 불러오지 못했어요. ' + errMsg(e))); }
+}
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function renderRanking(list, { mine, drawn }) {
+  const box = $('ranking'), cnt = $('rankCount');
+  if (!list.length) { cnt.hidden = true; box.replaceChildren(el('p', 'empty-note', mine ? '아직 아무도 그리지 않았어요. 링크를 보내 보세요.' : '아직 아무도 그리지 않았어요. 첫 번째로 그려 보세요.')); return; }
+  cnt.hidden = false; cnt.textContent = `${list.length}명 참여`;
+  const canSee = mine || !!drawn, meId = drawn && drawn.id;
+  const pod = el('div', 'podium');
+  for (const i of [1, 0, 2]) { // 2위 · 1위 · 3위 순서로 놓는다
+    const d = list[i], c = el('div', 'pod p' + (i + 1));
+    if (!d) { c.classList.add('empty'); c.append(el('div', 'medal', String(i + 1)), el('div', 'q', '?'), el('div', 'nm', '비어 있어요'), el('div', 'pc num', '–')); pod.append(c); continue; }
+    if (d.id === meId) c.classList.add('me');
+    let pic;
+    if (canSee && Array.isArray(d.strokes)) { pic = document.createElement('canvas'); try { thumb(pic, cleanStrokes(d.strokes).map(unflat), i === 0 ? 150 : 120, 'cyan'); } catch (e) { pic = el('div', 'q', '?'); } }
+    else pic = el('div', 'q', '?');
+    c.append(el('div', 'medal', String(i + 1)), pic, el('div', 'nm', cleanName(d.nick)), el('div', 'pc num', cleanScore(d.score) + '%'));
+    pod.append(c);
+  }
+  const parts = [pod];
+  if (!canSee) parts.push(el('p', 'small', '그림은 직접 그려 본 사람에게만 보여요.'));
+  if (list.length > 3) {
+    const ul = el('ul', 'rlist');
+    list.slice(3).forEach((d, k) => {
+      const l = el('li'); if (d.id === meId) l.classList.add('me');
+      const who = el('div', 'who'), nm = el('b', null, cleanName(d.nick)), bar = el('div', 'bar'), fill = el('i');
+      if (d.id === meId) nm.append(el('span', 'chip mag', '나')), nm.lastChild.style.cssText = 'margin-left:6px;font-size:11px;padding:0 7px;vertical-align:2px';
+      fill.style.width = Math.max(4, cleanScore(d.score)) + '%'; bar.append(fill); who.append(nm, bar);
+      l.append(el('span', 'pos num', String(k + 4)), who, el('span', 'pc num', cleanScore(d.score) + '%'));
+      ul.append(l);
+    });
+    parts.push(ul);
+  }
+  box.replaceChildren(...parts);
 }
 async function openHome() {
   show('vHome');
   $('goMake').onclick = () => askName('make');
   const mineL = myPages();
-  if (mineL.length) { $('myPagesWrap').hidden = false; $('myPages').replaceChildren(...mineL.map(m => { const a = document.createElement('a'); a.href = pageURL(m.id); a.textContent = cleanName(m.name) + '님의 얼굴'; return li([a]); })); }
+  if (mineL.length) { $('myPagesWrap').hidden = false; $('myPages').replaceChildren(...mineL.map(m => { const a = document.createElement('a'); a.href = pageURL(m.id); a.textContent = cleanName(m.name); return a; })); }
   try {
     const rec = await store.recentPages();
-    $('recent').replaceChildren(...(rec.length ? rec.map(p => { const a = document.createElement('a'); a.href = pageURL(p.id); a.textContent = cleanName(p.name) + '님의 얼굴'; return li([a]); }) : [li([span('아직 만들어진 페이지가 없어요.', 'small')])]));
-  } catch (e) { $('recent').replaceChildren(li([span('목록을 불러오지 못했어요. ' + errMsg(e), 'small')])); }
+    $('recent').replaceChildren(...(rec.length ? rec.map(p => { const a = document.createElement('a'); a.href = pageURL(p.id); a.textContent = cleanName(p.name); return a; }) : [span('아직 만들어진 페이지가 없어요.', 'small')]));
+  } catch (e) { $('recent').replaceChildren(span('목록을 불러오지 못했어요. ' + errMsg(e), 'small')); }
 }
 addEventListener('resize', () => { if (!$('vDraw').hidden) sizeCard(); });
-document.fonts && document.fonts.load('16px "Song Myung"', '가나다');
+document.fonts && document.fonts.load('700 16px "Gowun Batang"', '가나다');
 requestAnimationFrame(frame);
 if (PID) openPage(); else if (params.get('make')) askName('make'); else openHome();
 window.__fg = { S, compareFaces, store };
