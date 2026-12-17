@@ -574,6 +574,7 @@ async function openPage() {
   let page;
   let why = '링크가 맞는지 확인해 주세요.';
   try { page = await store.getPage(PID); } catch (e) { page = null; why = errMsg(e); }
+  if (!page && why === '링크가 맞는지 확인해 주세요.') LS.set('fg-mine', myPages().filter(m => m.id !== PID));
   if (!page) { $('pgTitle').textContent = '페이지를 찾지 못했어요'; $('pgLead').textContent = why; $('pgActions').hidden = true; $('ranking').replaceChildren(); return; }
   page = { name: cleanName(page.name), strokes: cleanStrokes(page.strokes).map(unflat) };
   const mine = isMine(PID), drawn = LS.get('fg-drawn-' + PID, null);
@@ -632,7 +633,14 @@ async function openHome() {
   show('vHome');
   $('goMake').onclick = () => askName('make');
   const mineL = myPages();
-  if (mineL.length) { $('myPagesWrap').hidden = false; $('myPages').replaceChildren(...mineL.map(m => { const a = document.createElement('a'); a.href = pageURL(m.id); a.textContent = cleanName(m.name); return a; })); }
+  const drawMine = L => { $('myPagesWrap').hidden = !L.length; $('myPages').replaceChildren(...L.map(m => { const a = document.createElement('a'); a.href = pageURL(m.id); a.textContent = cleanName(m.name); return a; })); };
+  drawMine(mineL);
+  if (mineL.length) { // 지워진 페이지는 목록에서 뺀다
+    Promise.all(mineL.map(m => store.getPage(m.id).then(p => !!p, () => true))).then(ok => {
+      const keep = mineL.filter((m, i) => ok[i]);
+      if (keep.length !== mineL.length) { LS.set('fg-mine', keep); drawMine(keep); }
+    });
+  }
   try {
     const rec = await store.recentPages();
     $('recent').replaceChildren(...(rec.length ? rec.map(p => { const a = document.createElement('a'); a.href = pageURL(p.id); a.textContent = cleanName(p.name); return a; }) : [span('아직 만들어진 페이지가 없어요.', 'small')]));
